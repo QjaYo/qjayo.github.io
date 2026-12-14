@@ -464,13 +464,47 @@ strong {
 }
 
 .all-projects > summary {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  min-height: 44px;
   margin: 8px 2.5% 0;
-  padding: 10px 0;
-  border-top: 1px solid #ddd;
-  color: #1772d0;
+  padding: 8px 14px;
+  border-radius: 6px;
+  background: #eef4fa;
+  color: #195c96;
   cursor: pointer;
-  font-size: 16px;
+  font-size: inherit;
   font-weight: bold;
+  list-style: none;
+}
+
+.all-projects > summary::-webkit-details-marker {
+  display: none;
+}
+
+.all-projects > summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.all-projects[open] > summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.all-projects > summary:hover {
+  background: #e1edf8;
+}
+
+.all-projects > summary:focus-visible {
+  outline: 2px solid #195c96;
+  outline-offset: 3px;
 }
 
 .all-projects .section-table h3 {
