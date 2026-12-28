@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Synergy-IK · Kyumin Lee</title>
+    <meta name="description" content="Full-body inverse kinematics with learned joint costs. See interactive control, motion tracking, retargeting and collision avoidance.">
+    <link rel="canonical" href="https://qjayo.github.io/synergy-ik/">
+    <meta property="og:title" content="Synergy-IK">
+    <meta property="og:image" content="https://qjayo.github.io/synergy-ik/media/interactive-standing-reach.jpg">
+    <link rel="stylesheet" href="project.css">
+    <script defer src="playback.js"></script>
+  </head>
+  <body id="top">
+    <header>
+      <a class="author" href="../"><span aria-hidden="true">←</span> Kyumin Lee</a>
+      <nav aria-label="Demos">
+        <a href="#interactive">Interactive control</a>
+        <a href="#tracking">Motion tracking</a>
+        <a href="#retargeting">Retargeting</a>
+        <a href="#avoidance">Collision avoidance</a>
+      </nav>
+      <button id="playback" type="button" hidden>Pause all</button>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <h1>Synergy<span>-IK</span></h1>
+          <p>Full-body inverse kinematics</p>
+        </div>
+        <p>Synergy-IK learns a joint cost matrix <var>W</var> from human motion data.
+          Weighted Jacobian IK uses <var>W</var> to choose how the joints move together
+          to reach a given set of targets.</p>
+      </div>
+
+      <section id="interactive">
+        <h2><span aria-hidden="true">01</span>Interactive control</h2>
+        <p>Moore–Penrose IK (left) and Synergy-IK (right) follow the same targets, marked in red.</p>
+        <div class="clips">
+          <figure>
+            <video controls loop muted playsinline preload="none" width="1280" height="720"
+              aria-label="Standing reach" poster="media/interactive-standing-reach.jpg" src="media/interactive-standing-reach.mp4">
+              <a href="media/interactive-standing-reach.mp4">Standing reach</a>
+            </video>
+            <figcaption>Standing reach</figcaption>
+          </figure>
+          <figure>
+            <video controls loop muted playsinline preload="none" width="1280" height="720"
+              aria-label="Seated pose" poster="media/interactive-seated.jpg" src="media/interactive-seated.mp4">
+              <a href="media/interactive-seated.mp4">Seated pose</a>
+            </video>
+            <figcaption>Seated pose</figcaption>
+          </figure>
+          <figure>
+            <video controls loop muted playsinline preload="none" width="1280" height="720"
+              aria-label="Crouched reach" poster="media/interactive-crouch.jpg" src="media/interactive-crouch.mp4">
+              <a href="media/interactive-crouch.mp4">Crouched reach</a>
+            </video>
+            <figcaption>Crouched reach</figcaption>
+          </figure>
+          <figure>
+            <video controls loop muted playsinline preload="none" width="1280" height="720"
+              aria-label="Foot control" poster="media/interactive-foot.jpg" src="media/interactive-foot.mp4">
+              <a href="media/interactive-foot.mp4">Foot control</a>
+            </video>
+            <figcaption>Foot control</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="tracking">
+        <h2><span aria-hidden="true">02</span>Motion tracking</h2>
+        <p>The hands, feet, and head follow a reference motion. In all four examples, Synergy-IK tracks the full-body motion more closely than Moore–Penrose IK.</p>
+        <div class="clips">
+          <figure>
+            <video controls loop muted playsinline preload="none" width="1536" height="864"
+              aria-label="Padeburee" poster="media/tracking-padeburee.jpg" src="media/tracking-padeburee.mp4">
+              <a href="media/tracking-padeburee.mp4">Padeburee</a>
+            </video>
+            <figcaption>Padeburee</figcaption>
+          </figure>
+          <figure>
+            <video controls loop muted playsinline preload="none" width="1536" height="864"
+              aria-label="Dance 1" poster="media/tracking-dancing1.jpg" src="media/tracking-dancing1.mp4">
+              <a href="media/tracking-dancing1.mp4">Dance 1</a>
+            </video>
+            <figcaption>Dance 1</figcaption>
+          </figure>
+          <figure>
+            <video controls loop muted playsinline preload="none" width="1536" height="864"
+              aria-label="Dance 2" poster="media/tracking-dancing2.jpg" src="media/tracking-dancing2.mp4">
+              <a href="media/tracking-dancing2.mp4">Dance 2</a>
+            </video>
+            <figcaption>Dance 2</figcaption>
+          </figure>
+          <figure>
+            <video controls loop muted playsinline preload="none" width="1536" height="864"
+              aria-label="Run and stop" poster="media/tracking-run-stop.jpg" src="media/tracking-run-stop.mp4">
+              <a href="media/tracking-run-stop.mp4">Run and stop</a>
+            </video>
+            <figcaption>Run and stop</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="retargeting">
+        <h2><span aria-hidden="true">03</span>Retargeting</h2>
+        <p>The same model controls characters with different heights and limb lengths without retraining.</p>
+        <div class="clips wide">
+          <figure>
+            <video controls loop muted playsinline preload="none" width="1246" height="614"
+              aria-label="Box pickup" poster="media/box-pickup.jpg" src="media/box-pickup.mp4">
+              <a href="media/box-pickup.mp4">Box pickup</a>
+            </video>
+            <figcaption>Box pickup</figcaption>
+          </figure>
+          <figure>
+            <video controls loop muted playsinline preload="none" width="1246" height="614"
+              aria-label="Handshake" poster="media/handshake.jpg" src="media/handshake.mp4">
+              <a href="media/handshake.mp4">Handshake</a>
+            </video>
+            <figcaption>Handshake</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="avoidance">
+        <h2><span aria-hidden="true">04</span>Collision avoidance</h2>
+        <p>Both characters follow the same targets. On the right, the arm or leg also moves around the obstacle.</p>
+        <div class="clips">
+          <figure>
+            <video controls loop muted playsinline preload="none" width="1380" height="750"
+              aria-label="Arm reach" poster="media/avoidance.jpg" src="media/avoidance.mp4">
+              <a href="media/avoidance.mp4">Arm reach</a>
+            </video>
+            <figcaption>Arm reach</figcaption>
+          </figure>
+          <figure>
+            <video controls loop muted playsinline preload="none" width="1380" height="750"
+              aria-label="Ball between the knees" poster="media/avoidance-pass.jpg" src="media/avoidance-pass.mp4">
+              <a href="media/avoidance-pass.mp4">Ball between the knees</a>
+            </video>
+            <figcaption>Ball between the knees</figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+    <footer><a href="../">Kyumin Lee</a><a href="#top">Back to top ↑</a></footer>
+  </body>
+</html>
